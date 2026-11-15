@@ -132,6 +132,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </tbody>
                         </table>
                     </div>
+                    <?php foreach ($sbom_packages as $package): if ($package->licenseConcluded != $package->licenseDeclared) { ?>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Warning:</strong> The package <strong><?php echo htmlspecialchars($package->name ?? 'Unknown', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></strong> has a concluded license of <strong><?php echo htmlspecialchars($package->licenseConcluded ?? 'Unknown', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></strong> but a declared license of <strong><?php echo htmlspecialchars($package->licenseDeclared ?? 'Unknown', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></strong>.
+                        </div>
+                    <?php } endforeach; ?>
                 </section>
 				<section aria-labelledby="content-heading">
 					<h2 id="content-heading" class="h4">JSON content</h2>
